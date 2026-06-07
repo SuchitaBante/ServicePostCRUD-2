@@ -1,0 +1,30 @@
+<div class="card mt-4">
+    <div class="card-body">
+        <form #postForm="ngForm" (ngSubmit)="onAddPost()">
+
+            <div class="form-group">
+                <label for="serviceName">Service Name</label>
+                <input type="text" ngModel required name="serviceName" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="provider">Provider</label>
+                <input type="text" ngModel required name="provider" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="text" ngModel required name="price" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <input type="text" ngModel required name="status" class="form-control">
+
+            </div>
+
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" type="submit" class="w-100">Add Post</button>
+            <button *ngIf="isInEditMode" mat-raised-button color="warn" class="w-100" type="button" (click)="onUpdatePost()">Update Post</button>
+        </form>
+    </div>
+</div>
